@@ -1,0 +1,38 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # vsce is not a declared dependency (tracked in GH #4), so install it
+      # globally as the Travis pipeline did.
+      - name: Install vsce
+        run: npm install --global @vscode/vsce
+
+      - name: List files that will be published
+        run: npm run ls
+
+      - name: Pack extension
+        run: npm run pack
+
+      - name: Upload .vsix
+        uses: actions/upload-artifact@v4
+        with:
+          name: adisakshya-extension-pack
+          path: adisakshya-extension-pack.vsix
+          if-no-files-found: error
