@@ -22,31 +22,34 @@
     "keywords": [
         "playground"
     ],
-    "extensionPack": [ 
-        "cssho.vscode-svgviewer", 
-        "docsmsft.docs-markdown", 
-        "eamodio.gitlens", 
-        "editorconfig.editorconfig", 
-        "esbenp.prettier-vscode", 
-        "formulahendry.code-runner", 
-        "GitHub.github-vscode-theme", 
-        "GrapeCity.gc-excelviewer", 
-        "humao.rest-client", 
-        "johnpapa.vscode-peacock", 
-        "ms-azuretools.vscode-docker", 
-        "ms-python.python", 
-        "ms-python.vscode-pylance", 
-        "ms-vscode-remote.vscode-remote-extensionpack", 
-        "ms-vscode.cpptools", 
-        "ms-vscode.vscode-typescript-next", 
-        "ritwickdey.LiveServer", 
-        "VisualStudioExptTeam.vscodeintellicode", 
-        "vscode-icons-team.vscode-icons", 
+    "extensionPack": [
+        "cssho.vscode-svgviewer",
+        "docsmsft.docs-markdown",
+        "eamodio.gitlens",
+        "editorconfig.editorconfig",
+        "esbenp.prettier-vscode",
+        "formulahendry.code-runner",
+        "GitHub.github-vscode-theme",
+        "GrapeCity.gc-excelviewer",
+        "humao.rest-client",
+        "johnpapa.vscode-peacock",
+        "ms-azuretools.vscode-docker",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-vscode-remote.vscode-remote-extensionpack",
+        "ms-vscode.cpptools",
+        "ms-vscode.vscode-typescript-next",
+        "ritwickdey.LiveServer",
+        "VisualStudioExptTeam.vscodeintellicode",
+        "vscode-icons-team.vscode-icons",
         "vsls-contrib.codetour"
     ],
     "icon": "assets/icon.png",
     "scripts": {
         "ls": "vsce ls",
         "pack": "vsce package -o adisakshya-extension-pack.vsix"
+    },
+    "devDependencies": {
+        "@vscode/vsce": "4.1.1"
     }
 }
