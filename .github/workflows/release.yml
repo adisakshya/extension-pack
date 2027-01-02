@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags: ["*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish VSIX on GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install vsce
+        run: npm install --global @vscode/vsce
+
+      - name: List files that will be published
+        run: npm run ls
+
+      - name: Pack extension
+        run: npm run pack
+
+      - name: Create release notes
+        env:
+          TAG: ${{ github.ref_name }}
+        run: sed -i "s/TAG/${TAG}/g" release-notes/template.md
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          body_path: release-notes/template.md
+          files: adisakshya-extension-pack.vsix
+          fail_on_unmatched_files: true
