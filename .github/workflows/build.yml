@@ -17,7 +17,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       # vsce is not a declared dependency (tracked in GH #4), so install it
       # globally as the Travis pipeline did.
